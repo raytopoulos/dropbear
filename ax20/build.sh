@@ -44,6 +44,11 @@ export PATH="$OUT/tools:$PATH"
 	--disable-lastlog --disable-utmp --disable-utmpx \
 	--disable-wtmp --disable-wtmpx \
 	CC=cc AR=ar RANLIB=ranlib STRIP=true CFLAGS=-O2 LDFLAGS=-s
+# Only this build gets the AX20 settings. Rebuild everything if they changed.
+if ! cmp -s ../../ax20/localoptions.h localoptions.h; then
+	make clean
+	cp ../../ax20/localoptions.h .
+fi
 make -j"${JOBS:-$(nproc)}" PROGRAMS="dropbear dbclient dropbearkey scp" MULTI=1
 [ "$OUT" = "$FINAL" ] || cp "$OUT/dropbearmulti" "$FINAL/"
 ls -l "$FINAL/dropbearmulti"

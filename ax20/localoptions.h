@@ -1,5 +1,5 @@
 /* Options for the TP-Link Archer AX20 v1 (BCM6755, Linux 4.1.52).
- * Build with ax20/build.sh */
+ * ax20/build.sh copies this to its build directory */
 
 /* The stock dropbear holds port 22 */
 #define DROPBEAR_DEFPORT "2222"
